@@ -1,0 +1,18 @@
+{
+  "name": "gemini4-agent-harness",
+  "displayName": "Gemini 4 Agent Harness",
+  "version": "1.1.0",
+  "author": {
+    "name": "Ye-hey1",
+    "url": "https://github.com/Ye-hey1"
+  },
+  "homepage": "https://github.com/Ye-hey1/gemini4-agent-harness",
+  "repository": "https://github.com/Ye-hey1/gemini4-agent-harness",
+  "description": "Plug-and-play Gemini 4 Neon agent harness for Antigravity: lean rules with prompt-injection boundary, 10 agent design patterns, multi-agent deep research skill, and planner/implementer/verifier subagents.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Use @planner to map this repo, list the 3 riskiest files, and propose a bounded plan",
+    "Run deep-research-zh to compare architectural approaches with primary-source citations",
+    "Have @verifier audit my latest changes against tests and cited path:line references"
+  ]
+}
