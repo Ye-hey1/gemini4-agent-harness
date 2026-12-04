@@ -1,4 +1,4 @@
-# Gemini 4 Agent Harness (Antigravity Plugin · v1.1.0)
+# Gemini 4 Agent Harness (Antigravity Plugin · v1.2.0)
 
 一个**即插即用、零残留**的 Antigravity 原生插件包，融合了 **Google DeepMind 工程师 Philipp Schmid 的 Gemini 4 Neon 上下文工程实践** 与 **10 种 Gemini 4 Agent 设计模式 / 团队工作流**。单目录打包，启用即生效，关闭或删目录即完全移除。
 
@@ -17,7 +17,7 @@ gemini4-agent-harness/
 │   ├── implementer.md                  # 限域快执行（flash）：严守路径边界、最多重试 5 次
 │   └── verifier.md                     # 只读校验官（pro）：核对 path:line、重跑测试、2 轮驳回升级人工
 ├── skills/                             # 按需渐进加载（日常零常驻 Token 占用）
-│   ├── gemini4-agent-patterns/         # 01-10 模式速查表 + 上下文工程 + Gemini 4 API/ADK 避坑 + 7 套模板
+│   ├── gemini4-agent-patterns/         # 01-10 模式速查表 + Skip-It 速判 + 11 套中英实战模板
 │   │   ├── SKILL.md
 │   │   └── references/
 │   │       ├── patterns-01-10.md
@@ -94,4 +94,4 @@ agy plugin install https://github.com/Ye-hey1/gemini4-agent-harness
 
 - **Philipp Schmid**（Google DeepMind）：*How my context engineering changed for Gemini 4 Neon*、思考档位建议及 `google-gemini/demolab`、`google-gemini/gemini-managed-agents-workshop` 中的安全边界与深度调研工作流
 - **Google Cloud & Antigravity 官方文档**：Agent 设计模式、自定义子代理与 Swarm 规范
-- **`@0xMovez`**：10 大 Gemini 4 Agent 设计模式整理与 8 步 Neon 团队实战模板
+- **`@0xMovez` & `@JJBondBuilds`**：10 大 Gemini 4 Agent 设计模式图集、中文重绘与 8 步 Neon 团队实战模板

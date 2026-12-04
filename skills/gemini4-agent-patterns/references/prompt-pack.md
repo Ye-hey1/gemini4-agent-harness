@@ -113,3 +113,42 @@ Summarize this run for someone who saw none of it:
 - The single most important thing I should spot-check by hand
 Max 15 lines. No filler adjectives.
 ```
+
+---
+
+## 中文高频可抄 Prompt（整理自 `@JJBondBuilds` / `@0xMovez` 10 模式图集）
+
+## 8 · 顺序流水线 ETL（Pattern 02）
+
+```text
+在 Gemini 4 Hydrogen 上搭一条 4 阶段顺序流水线：抽取、清洗、补全、入库。
+每个阶段给出输入 schema、输出 schema、thinking 等级（抽取/清洗/入库用 LOW，补全用 MEDIUM）和一个测试用例。
+阶段之间只传符合 response_schema 的 JSON，不传自由文本。
+某条记录校验失败，就停止运行，报告出错的阶段和记录 id。任何阶段都不许调用模型来决定顺序。
+```
+
+## 9 · 并行多视角分析 + 冲突裁决（Pattern 03）
+
+```text
+对这份输入做并行分析。四个 Gemini 4 Hydrogen 子 agent 用 MEDIUM：情感、关键词、类别、紧急度（或按任务自定义 3-4 个正交维度）。
+每个返回 JSON，包含结论值和一句原文引用作为证据。
+然后由 Gemini 4 Neon 用 HIGH 把它们合并成一条记录，标出子 agent 之间的任何冲突，并说明最后采信了哪个、为什么。
+```
+
+## 10 · 迭代精修长草稿（Pattern 06）
+
+```text
+精修状态里的这份设计文档/长方案。
+写手（Gemini 4 Carbon, MEDIUM）根据审稿意见重写；审稿人（Gemini 4 Neon, HIGH）从正确性、完整性和清晰度三方面打 1–10 分，并列出最重要的 3 处修改。
+得分达到 8 分或跑满 4 轮就停。记一份变更日志，写明每一轮改了什么。
+```
+
+## 11 · 人在回路高风险审批（Pattern 10）
+
+```text
+执行这项敏感操作（如数据脱敏 / 生产配置变更 / 对外发布准备）。
+执行者（Hydrogen, MEDIUM）处理并记录每一处修改；审核简报者（Neon, HIGH）写一页简报：改了什么、哪些项拿不准、存在什么风险与回滚方案。
+然后停下等待。在我明确回复 APPROVE 之前，绝不执行发布或不可逆操作。
+```
+
+> **Prefix Cache & 跨模型技巧**：在 `/swarm` 中把共用 `AGENTS.md` 与任务背景放在每个 worker 提示词最顶部（`>= 4,096` tokens 可触发隐式缓存，cached input 成本降至 5%）；高风险变更务必让 `@verifier` 运行在不同于执行 worker 的模型上。

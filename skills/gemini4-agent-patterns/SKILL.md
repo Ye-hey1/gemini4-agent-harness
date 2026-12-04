@@ -32,6 +32,12 @@ Use this skill to choose the right agent architecture, assign the cheapest effec
 
 Read [references/patterns-01-10.md](./references/patterns-01-10.md) for full architecture diagrams, trade-offs, and starter prompts for all 10 patterns.
 
+### Skip-It Anti-Pattern Guard (何时不要上多 Agent)
+- **1 次调用搞定**（翻译/摘要/分类）→ 直接单轮回答，不用循环或子代理。
+- **单代理选错工具** → 先精简工具或拆清职责再考虑升级到 Coordinator / Sequential。
+- **成本/延迟卡死 & 无可量化验收标准** → 跳过 Loop / Iterative Refinement / Swarm。
+- **高风险代码/安全审计** → Critic / `@verifier` 必须用与生成器**不同模型**，避免同源盲区。
+
 ## 2. Thinking Level, Cost & Context Engineering Discipline
 
 - **Model roles**: `Neon` ($3/$15) is the daily coding & agent workhorse; `Hydrogen` ($1.50/$7.50) handles fast/cheap Q&A and scoped workers; `Carbon` handles slower open-ended deep analysis, long tests, and simulations.

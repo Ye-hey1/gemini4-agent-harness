@@ -16,7 +16,8 @@ Start with the cheapest pattern that solves the task; remove redundant instructi
 ## 3. Model Tiering & Delegation Contract
 - **Plan, review, synthesize, debug root causes**: High-judgment tier (`pro` / `inherit`).
 - **Scoped execution, extraction, bulk sweeps, triage**: Fast/cheap tier (`flash` / `flash_lite`).
-- **Independent verification**: Fresh-context read-only `@verifier` (or a different model in `/swarm`).
+- **Independent verification**: Fresh-context read-only `@verifier` — in `/swarm`, explicitly pin `@verifier` to a **different model** than the workers so author blind spots are not shared.
+- **Economic reads**: Locate symbols/files first with targeted `rg -n`, then inspect only needed slices via `read_file` (`<= 200` lines/call).
 - Every subagent/worker brief states: **Owns**, **Must not touch**, **Done means** (exact command + observable output), and **Escalation** (stop after 2 blocked attempts).
 
 ## 4. Hard Caps & Integrity Guards
